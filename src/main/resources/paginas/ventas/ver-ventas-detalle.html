@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+    <div th:replace="~{plantillas/plantilla :: alerts}"></div>
+    <div class="row">
+        <div class="col-auto">
+            <form class="row g-1" th:action="@{/agregar-venta/recibir-fechas}" method="post">
+                <div class="col-auto form-floating">
+                    <input type="date" class="form-control" id="fechauno"
+                           name="fechauno"
+                           th:value="${fechauno}"
+                           placeholder="Fecha de la venta" required>
+                    <label for="fechauno">Fecha Inicial </label>
+                </div>
+                <div class="col-auto form-floating">
+                    <input type="date" class="form-control" id="fechados"
+                           name="fechados"
+                           th:value="${fechados}"
+                           placeholder="Fecha de la venta" required>
+                    <label for="fechados">Fecha Final </label>
+                </div>
+                <div class="col-auto form-floating">
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div th:if="${lista!=null}" class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <div th:each="c : ${lista}" class="card">
+            <div class="card-header">
+                <h3 th:text="'Cliente: ' + ${c.cliente}+ ' Fecha: '+${c.fecha} + ' Total: '+${c.total}"></h3>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li th:each="d : ${c.detalle}" class="list-group-item">
+                    <h4 th:text="'Producto: ' + ${d.productoNombre}"></h4>
+                    <h4 th:text="'Precio Unitario: ' + ${d.precioUnitario}"></h4>
+                    <h4 th:text="'Cantidad: '+ ${d.cantidad}"></h4>
+                </li>
+            </ul>
+        </div>
+        <nav th:replace="~{plantillas/pag-nav::paginador}"/>
+    </div>
+</main>
+<footer th:replace="~{plantillas/plantilla::footer}"></footer>
+</body>
+</html>
